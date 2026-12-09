@@ -90,9 +90,9 @@ CREATE TABLE IF NOT EXISTS chats (
   sent_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT chk_chats_different_users CHECK (sender_id <> recipient_id),
   CONSTRAINT fk_chats_sender FOREIGN KEY (sender_id)
-    REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_chats_recipient FOREIGN KEY (recipient_id)
-    REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_chats_sender_recipient_time (sender_id, recipient_id, sent_at),
   INDEX idx_chats_recipient_sender_time (recipient_id, sender_id, sent_at)
 ) ENGINE=InnoDB;
