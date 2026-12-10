@@ -18,6 +18,10 @@ func main() {
 	}
 	defer db.Close()
 
+	if err := database.SeedDemoAccounts(db); err != nil {
+		log.Printf("Peringatan: gagal memastikan akun demo: %v", err)
+	}
+
 	router := routes.Setup(db, cfg)
 
 	addr := fmt.Sprintf(":%s", cfg.AppPort)
